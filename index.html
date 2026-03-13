@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matos Gym | Saladas, Corrientes</title>
+  <meta name="description" content="Matos Gym en Saladas, Corrientes. Un gimnasio de barrio para entrenar fuerza, constancia y salud. Horarios, contacto, ubicación y redes sociales." />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#111827;
+      --panel-2:#1f2937;
+      --text:#f3f4f6;
+      --muted:#cbd5e1;
+      --accent:#22c55e;
+      --accent-2:#16a34a;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 18px 45px rgba(0,0,0,.28);
+      --radius:22px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(34,197,94,.16), transparent 26%),
+        radial-gradient(circle at top right, rgba(59,130,246,.12), transparent 24%),
+        linear-gradient(180deg, #0b1020 0%, #0f172a 54%, #111827 100%);
+      line-height:1.55;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(calc(100% - 32px), var(--max)); margin:0 auto}
+    .section{padding:72px 0}
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(11,16,32,.76);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      min-height:74px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .brand{display:flex; align-items:center; gap:14px; min-width:0}
+    .brand img{
+      width:56px; height:56px; object-fit:cover; border-radius:50%;
+      border:2px solid rgba(255,255,255,.12); background:#fff;
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{display:block; font-size:1rem; letter-spacing:.06em}
+    .brand-text span{display:block; font-size:.88rem; color:var(--muted)}
+    .links{display:flex; gap:20px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{font-size:.95rem; color:#e5e7eb}
+    .links a:hover{color:#fff}
+    .hero{padding:54px 0 40px}
+    .hero-grid{
+      display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 14px; border-radius:999px;
+      border:1px solid rgba(34,197,94,.26);
+      background:rgba(34,197,94,.10);
+      color:#dcfce7; font-size:.88rem; margin-bottom:16px;
+    }
+    h1{
+      font-size:clamp(2.1rem, 4vw, 4.4rem);
+      line-height:1.02; margin:0 0 14px; letter-spacing:-.03em;
+    }
+    .lead{font-size:1.05rem; color:var(--muted); max-width:60ch}
+    .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:14px 18px; border-radius:14px; font-weight:700;
+      border:1px solid transparent; transition:.2s ease;
+    }
+    .btn-primary{background:var(--accent); color:#04110a}
+    .btn-primary:hover{background:var(--accent-2); transform:translateY(-1px)}
+    .btn-secondary{
+      border-color:rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06); color:#fff;
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,.1)}
+    .hero-media{
+      overflow:hidden; position:relative;
+    }
+    .hero-media img{
+      width:100%; height:100%; min-height:420px; object-fit:cover;
+      filter:contrast(1.05) saturate(1.05);
+    }
+    .hero-badge{
+      position:absolute; right:18px; bottom:18px;
+      background:rgba(11,16,32,.84); color:#fff;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px; padding:14px 16px; max-width:260px;
+    }
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px}
+    .stat{padding:18px}
+    .stat strong{display:block; font-size:1.35rem}
+    .stat span{color:var(--muted); font-size:.94rem}
+    .section-title{
+      font-size:clamp(1.7rem, 3vw, 2.8rem); margin:0 0 14px;
+      letter-spacing:-.02em;
+    }
+    .section-copy{color:var(--muted); max-width:70ch; margin:0 0 26px}
+    .about-grid,.contact-grid{
+      display:grid; grid-template-columns:1fr 1fr; gap:24px;
+    }
+    .content-card{padding:28px}
+    .list{display:grid; gap:14px; margin:0; padding:0; list-style:none}
+    .list li{
+      display:flex; gap:12px; align-items:flex-start;
+      color:#eef2ff;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background:var(--accent); margin-top:9px; flex:0 0 auto;
+      box-shadow:0 0 0 6px rgba(34,197,94,.12);
+    }
+    .hours{width:100%; border-collapse:collapse; font-size:.98rem}
+    .hours tr:not(:last-child) td{border-bottom:1px solid var(--line)}
+    .hours td{padding:14px 0}
+    .hours td:last-child{text-align:right; color:#e5e7eb}
+    .gallery{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+    }
+    .gallery figure{
+      margin:0; overflow:hidden; border-radius:18px; position:relative;
+      border:1px solid var(--line); background:#0f172a;
+    }
+    .gallery img{
+      width:100%; height:100%; aspect-ratio:1/1; object-fit:cover;
+      transition:transform .45s ease, filter .45s ease;
+      filter:contrast(1.05) saturate(1.04);
+    }
+    .gallery figure:hover img{transform:scale(1.04)}
+    .gallery figcaption{
+      position:absolute; left:0; right:0; bottom:0; padding:14px 16px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.62));
+      font-size:.9rem; color:#f8fafc;
+    }
+    .contact-item{padding:22px}
+    .contact-item h3{margin:0 0 8px; font-size:1.1rem}
+    .contact-item p,.contact-item a{color:var(--muted); margin:0}
+    .socials{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .social{
+      padding:11px 14px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+    }
+    .social:hover{background:rgba(255,255,255,.1)}
+    .map-wrap{overflow:hidden; border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow)}
+    .map-wrap iframe{display:block; width:100%; height:450px; border:0}
+    footer{
+      padding:28px 0 48px; color:#94a3b8; font-size:.95rem;
+    }
+    .whatsapp-float{
+      position:fixed; right:18px; bottom:18px; z-index:60;
+      width:60px; height:60px; border-radius:50%;
+      display:grid; place-items:center;
+      background:#25d366; color:#04110a; box-shadow:0 16px 30px rgba(0,0,0,.28);
+      border:0; font-size:30px; font-weight:700;
+    }
+    .whatsapp-float:hover{transform:translateY(-1px)}
+    @media (max-width: 980px){
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:1fr}
+      .links{display:none}
+      .hero-media img{min-height:320px}
+    }
+    @media (max-width: 640px){
+      .section{padding:58px 0}
+      .hero{padding-top:28px}
+      .gallery{grid-template-columns:1fr}
+      .brand img{width:50px; height:50px}
+      .container{width:min(calc(100% - 22px), var(--max))}
+      .content-card,.contact-item{padding:22px}
+      .map-wrap iframe{height:340px}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Matos Gym">
+        <img src="assets/logo.jpg" alt="Logo de Matos Gym" />
+        <div class="brand-text">
+          <strong>MATOS GYM</strong>
+          <span>Saladas, Corrientes</span>
+        </div>
+      </a>
+      <nav class="links" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Entrená cerca de casa • Fuerza • Salud • Constancia</div>
+          <h1>Tu gimnasio en <span style="color:#86efac">Saladas</span> para entrenar en serio.</h1>
+          <p class="lead">
+            En Matos Gym vas a encontrar un espacio simple, cercano y auténtico para mejorar tu fuerza,
+            tu estado físico y tu rutina diaria. Un gimnasio pensado para la gente de Saladas que quiere
+            entrenar con constancia, sin vueltas.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://wa.me/543794592965" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+            <a class="btn btn-secondary" href="#ubicacion">Ver ubicación</a>
+          </div>
+          <div class="stats">
+            <div class="card stat">
+              <strong>Saladas</strong>
+              <span>Atención local y trato cercano</span>
+            </div>
+            <div class="card stat">
+              <strong>Horario amplio</strong>
+              <span>De lunes a sábado</span>
+            </div>
+            <div class="card stat">
+              <strong>Entrenamiento real</strong>
+              <span>Fuerza, acondicionamiento y rutina</span>
+            </div>
+          </div>
+        </div>
+        <div class="card hero-media">
+          <img src="assets/hero.jpg" alt="Fachada de Matos Gym de noche" />
+          <div class="hero-badge">
+            <strong style="display:block; margin-bottom:6px;">Matos Gym</strong>
+            <span style="color:#cbd5e1;">Un espacio de entrenamiento para la comunidad de Saladas, Corrientes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section">
+      <div class="container about-grid">
+        <div class="card content-card">
+          <h2 class="section-title">Un gimnasio de barrio con identidad propia</h2>
+          <p class="section-copy">
+            Matos Gym es una opción local para quienes buscan entrenar cerca, mantenerse activos y sumar salud.
+            Ideal para quienes quieren empezar, volver a entrenar o sostener una rutina de fuerza y acondicionamiento.
+          </p>
+          <ul class="list">
+            <li><span class="dot"></span><span>Ambiente cercano y simple, pensado para la comunidad de Saladas.</span></li>
+            <li><span class="dot"></span><span>Espacio para entrenamiento general, fuerza y ejercicios funcionales.</span></li>
+            <li><span class="dot"></span><span>Atención directa por WhatsApp para consultas rápidas.</span></li>
+            <li><span class="dot"></span><span>Presencia en Instagram y Facebook para ver novedades y fotos reales del gym.</span></li>
+          </ul>
+        </div>
+        <div class="card content-card" id="horarios">
+          <h2 class="section-title">Horarios</h2>
+          <table class="hours" aria-label="Horarios de apertura">
+            <tr><td>Lunes</td><td>7 a.m. – 10:30 p.m.</td></tr>
+            <tr><td>Martes</td><td>7 a.m. – 10:30 p.m.</td></tr>
+            <tr><td>Miércoles</td><td>7 a.m. – 10:30 p.m.</td></tr>
+            <tr><td>Viernes</td><td>7 a.m. – 10:30 p.m.</td></tr>
+            <tr><td>Sábado</td><td>9 a.m. – 12 p.m.</td></tr>
+            <tr><td>Domingo</td><td>Cerrado</td></tr>
+          </table>
+          <p style="margin:18px 0 0; color:#cbd5e1;">
+            Consultá por WhatsApp para confirmar horarios, promos o disponibilidad.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="container">
+        <h2 class="section-title">Galería</h2>
+        <p class="section-copy">
+          Imágenes reales de Matos Gym: entrenamiento, equipamiento y el ambiente del gimnasio.
+        </p>
+        <div class="gallery">
+          <figure>
+            <img src="assets/gallery-1.jpg" alt="Entrenamiento con barra dentro del gimnasio" />
+            <figcaption>Entrenamiento de fuerza</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gallery-2.jpg" alt="Personas entrenando en Matos Gym" />
+            <figcaption>Rutinas para todos los niveles</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gallery-3.jpg" alt="Vista interior del gimnasio y equipamiento" />
+            <figcaption>Espacio real de entrenamiento</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gallery-4.jpg" alt="Detalle de barra y discos" />
+            <figcaption>Equipamiento de musculación</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gallery-5.jpg" alt="Accesorio del gimnasio en blanco y negro" />
+            <figcaption>Detalles del espacio</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gallery-6.jpg" alt="Dos personas entrenando dentro del gimnasio" />
+            <figcaption>Ambiente cercano y local</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-copy">
+          Escribinos para consultar por entrenamiento, horarios o cómo llegar.
+        </p>
+        <div class="contact-grid">
+          <div class="card contact-item">
+            <h3>Datos de contacto</h3>
+            <p><strong>Dirección:</strong> Saladas, Corrientes, Argentina, 3420</p>
+            <p><strong>Tel:</strong> <a href="tel:+543794592965">+54 379 459-2965</a></p>
+            <p><strong>Email:</strong> <a href="mailto:fabioss84fit@gmail.com">fabioss84fit@gmail.com</a></p>
+            <div class="socials">
+              <a class="social" href="https://www.instagram.com/matosgym/" target="_blank" rel="noopener">Instagram</a>
+              <a class="social" href="https://www.facebook.com/p/Matos-Gym-100067500434074/" target="_blank" rel="noopener">Facebook</a>
+              <a class="social" href="https://wa.me/543794592965" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+          <div class="card contact-item">
+            <h3>¿Por qué elegir Matos Gym?</h3>
+            <ul class="list">
+              <li><span class="dot"></span><span>Ubicación conveniente para quienes viven en Saladas.</span></li>
+              <li><span class="dot"></span><span>Un espacio accesible para mantener una rutina constante.</span></li>
+              <li><span class="dot"></span><span>Comunicación directa por redes y WhatsApp.</span></li>
+              <li><span class="dot"></span><span>Imagen auténtica y local, sin exageraciones ni promesas vacías.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section">
+      <div class="container">
+        <h2 class="section-title">Ubicación</h2>
+        <p class="section-copy">
+          Encontranos en Saladas, Corrientes. El mapa al final de la página te permite ubicar el gimnasio rápidamente desde el celular.
+        </p>
+        <div class="map-wrap">
+          <iframe
+            title="Ubicación de Matos Gym en Google Maps"
+            src="https://www.google.com/maps?q=-28.2585069,-58.6359053&z=18&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/543794592965" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">✆</a>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Matos Gym · Saladas, Corrientes · Sitio responsive para escritorio y mobile.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
